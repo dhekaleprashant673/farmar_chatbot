@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Krishi Officer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f6fff6;
+    }
+
+    header {
+      background: #4CAF50;
+      padding: 15px 30px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .assistant-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      width: 550px;
+      max-width: 95%;
+      margin: 30px auto;
+      text-align: center;
+    }
+
+    .assistant-box h2 {
+      margin-bottom: 15px;
+      color: #2e7d32;
+    }
+
+    .language-select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .chat-box {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 15px;
+      text-align: left;
+      background: #fafafa;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 80%;
+      word-wrap: break-word;
+    }
+
+    .user-msg {
+      background: #e0f7e9;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    .bot-msg {
+      background: #f1f1f1;
+      align-self: flex-start;
+      margin-right: auto;
+    }
+
+    .input-area {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+    }
+
+    textarea#userInput {
+      flex: 1;
+      min-height: 40px;
+      max-height: 150px;
+      resize: none;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.4;
+      overflow-y: auto;
+    }
+
+    textarea#userInput:focus {
+      outline: none;
+      border: 1px solid #4CAF50;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 6px;
+      transition: 0.3s;
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .send-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .send-btn:hover {
+      background: #43a047;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 1100px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Digital Krishi Officer</h1>
+    <nav>
+      <a href="#">Features</a>
+      <a href="#">Admin</a>
+    </nav>
+  </header>
+
+  <div class="assistant-box">
+    <h2>AI Farmer Assistant</h2>
+    <select class="language-select">
+      <option>English</option>
+      <option>Hindi</option>
+      <option>Marathi</option>
+    </select>
+
+    <!-- Chat messages -->
+    <div class="chat-box" id="chatBox"></div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      <button class="icon-btn">🎤</button>
+      <button class="icon-btn">📷</button>
+      
+      <textarea id="userInput" placeholder="Type your question here..."></textarea>
+      
+      <button class="send-btn" id="sendBtn">▶</button>
+    </div>
+  </div>
+
+  <h2 style="text-align:center; color:#2e7d32;">How I Can Help You</h2>
+  <div class="features">
+    <div class="card">
+      <h3>🌱 Crop Management</h3>
+      <p>Get advice on crop selection, growth, and fertilizer usage.</p>
+    </div>
+    <div class="card">
+      <h3>🧪 Disease Identification</h3>
+      <p>Describe symptoms or upload images to identify crop diseases.</p>
+    </div>
+    <div class="card">
+      <h3>☁ Weather Insights</h3>
+      <p>Get local weather updates and forecasts for your farm.</p>
+    </div>
+    <div class="card">
+      <h3>📊 Market Prices</h3>
+      <p>Know current market rates for your produce.</p>
+    </div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatBox = document.getElementById("chatBox");
+
+    // Auto-expand textarea
+    textarea.addEventListener("input", () => {
+      textarea.style.height = "auto"; 
+      textarea.style.height = textarea.scrollHeight + "px";
+    });
+
+    // Send message
+    sendBtn.addEventListener("click", () => {
+      const msg = textarea.value.trim();
+      if (msg !== "") {
+        addMessage(msg, "user");
+        textarea.value = "";
+        textarea.style.height = "40px";
+
+        // Simulated bot response
+        setTimeout(() => {
+          addMessage("This is a sample reply for: " + msg, "bot");
+        }, 1000);
+      }
+    });
+
+    // Add message to chat
+    function addMessage(text, type) {
+      const div = document.createElement("div");
+      div.classList.add("message");
+      div.classList.add(type === "user" ? "user-msg" : "bot-msg");
+      div.innerText = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight; // Auto scroll
+    }
+  </script>
+
+</body>
+</html>
